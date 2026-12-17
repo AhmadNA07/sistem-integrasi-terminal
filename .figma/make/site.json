@@ -1,0 +1,10 @@
+{
+  "description": "Pantau posisi bus secara realtime, cek jadwal, estimasi tarif, dan terminal terdekat. Platform terintegrasi untuk penumpang, operator bus, dan admin.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

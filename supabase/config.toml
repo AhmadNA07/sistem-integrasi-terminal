@@ -1,0 +1,5 @@
+project_id = "terminal-indonesia"
+
+[functions.make-server-e0cbfb34]
+verify_jwt = false
+entrypoint = "./functions/server/index.tsx"

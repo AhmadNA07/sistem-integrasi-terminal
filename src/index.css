@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Figtree:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-display: 'Figtree', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --color-pine: #1855c8;
+  --color-ink: #142644;
+  --color-moss: #485d7b;
+  --color-line: #dce5f2;
+  --color-wash: #f4f7fc;
+  --color-mint: #e9f1ff;
+  --color-navy: #0b2149;
+  --color-navy-2: #123470;
+  --color-gold: #f0b44c;
+  --animate-rise: rise .7s cubic-bezier(.2,.7,.2,1) both;
+  --animate-fade: fade .5s ease backwards;
+  --animate-float: float 11s ease-in-out infinite;
+  --animate-drift: drift 9s ease-in-out infinite;
+  @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes float { 0%, 100% { transform: translate3d(0, 0, 0) scale(1) } 50% { transform: translate3d(-18px, 14px, 0) scale(1.08) } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+  @keyframes drift { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(14px) } }
+}
+
+.mk { position: relative; width: 46px; height: 46px; padding: 6px; border-radius: 50%; background: #fff; border: 3px solid var(--c); box-shadow: 0 4px 12px #14264455; transition: transform .2s; }
+.mk:hover { transform: scale(1.12) }
+.mk svg { display: block; width: 100%; height: 100% }
+.mk-live::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--c); animation: ring 1.8s ease-out infinite }
+@keyframes ring { from { transform: scale(.8); opacity: .9 } to { transform: scale(1.35); opacity: 0 } }
+
+/* ---------- Batik kawung: satu pola dipakai di bilah atas, judul halaman, hero, dan footer ---------- */
+:root { --batik: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='56'%20height='56'%20viewBox='0%200%2056%2056'%3E%3Cg%20fill='none'%20stroke='%23a9c8ff'%20stroke-width='1'%20stroke-opacity='.75'%3E%3Cellipse%20cx='28'%20cy='14.5'%20rx='9'%20ry='12.5'/%3E%3Cellipse%20cx='28'%20cy='41.5'%20rx='9'%20ry='12.5'/%3E%3Cellipse%20cx='14.5'%20cy='28'%20rx='12.5'%20ry='9'/%3E%3Cellipse%20cx='41.5'%20cy='28'%20rx='12.5'%20ry='9'/%3E%3C/g%3E%3Ccircle%20cx='28'%20cy='28'%20r='2.4'%20fill='%23f0b44c'%20fill-opacity='.95'/%3E%3Cg%20fill='%23a9c8ff'%20fill-opacity='.6'%3E%3Ccircle%20cx='0'%20cy='0'%20r='1.3'/%3E%3Ccircle%20cx='56'%20cy='0'%20r='1.3'/%3E%3Ccircle%20cx='0'%20cy='56'%20r='1.3'/%3E%3Ccircle%20cx='56'%20cy='56'%20r='1.3'/%3E%3C/g%3E%3C/svg%3E"); }
+@keyframes batik-drift { to { background-position: 224px 112px } }   /* kelipatan ukuran ubin: mulus tanpa sambungan */
+@keyframes sheen { 0%, 58% { background-position: 130% 0 } 100% { background-position: -30% 0 } }
+@keyframes route-flow { to { stroke-dashoffset: -20 } }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97) } to { opacity: 1; transform: none } }
+@keyframes veil { from { opacity: 0 } to { opacity: 1 } }
+@keyframes reveal { from { opacity: 0; transform: translateY(24px) scale(.985) } to { opacity: 1; transform: none } }
+
+.page-bg {
+  background:
+    radial-gradient(900px 440px at 88% -90px, #1855c816, transparent 70%),
+    radial-gradient(760px 400px at -6% 160px, #f0b44c12, transparent 70%),
+    #f4f7fc;
+}
+
+/* Bilah atas & footer: navy dengan batik tipis yang memudar ke kiri */
+.topbar, .footer-batik { position: relative; isolation: isolate; }
+.topbar { background: linear-gradient(90deg, #091c40, #0f2b61 55%, #123470); }
+.footer-batik { background: linear-gradient(180deg, #0f2b61, #081a3a); }
+.topbar::before, .footer-batik::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--batik); background-size: 56px 56px;
+  opacity: .17;
+  -webkit-mask-image: linear-gradient(90deg, transparent 25%, #000 95%); mask-image: linear-gradient(90deg, transparent 25%, #000 95%);
+  animation: batik-drift 140s linear infinite;
+}
+.topbar::after, .footer-batik::after {
+  content: ''; position: absolute; inset: auto 0 0 0; height: 1px; z-index: -1;
+  background: linear-gradient(90deg, transparent, #f0b44c80, transparent);
+}
+.footer-batik::after { inset: 0 0 auto 0; }
+
+/* Kotak judul halaman (Pelacakan Bus, Terminal, Berita) */
+.batik-panel {
+  position: relative; isolation: isolate; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(120% 150% at 100% 0%, #2058b5 0%, transparent 58%),
+    linear-gradient(118deg, #081b40 0%, #0e2a60 52%, #123a7c 100%);
+  border: 1px solid #ffffff22;
+  box-shadow: 0 22px 44px -26px #081b40cc, inset 0 1px 0 #ffffff1a;
+}
+.batik-panel::before {   /* pola: kuat di kanan, hilang di sisi teks */
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--batik); background-size: 56px 56px;
+  opacity: .6;
+  -webkit-mask-image: linear-gradient(100deg, transparent 18%, #000 78%); mask-image: linear-gradient(100deg, transparent 18%, #000 78%);
+  animation: batik-drift 100s linear infinite;
+}
+.batik-panel::after {    /* kilau tipis yang menyapu panel */
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, #ffffff17 50%, transparent 58%);
+  background-size: 260% 100%; background-position: 130% 0;
+  animation: sheen 11s ease-in-out infinite;
+}
+.batik-route { display: none; position: absolute; right: -4px; top: 50%; width: min(46%, 440px); height: auto; transform: translateY(-50%); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%); mask-image: linear-gradient(90deg, transparent, #000 28%); }
+@media (min-width: 640px) { .batik-route { display: block } }
+.route-line { animation: route-flow 2.6s linear infinite }
+@media (prefers-reduced-motion: reduce) { .route-dot { display: none } }
+
+/* Hero beranda: pita batik di tepi bawah */
+.hero-batik {
+  background-image: var(--batik); background-size: 56px 56px; opacity: .22;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent); mask-image: linear-gradient(to top, #000, transparent);
+  animation: batik-drift 120s linear infinite;
+}
+
+/* Kartu, tombol, dialog */
+@layer components {
+  .card { box-shadow: 0 1px 2px #14264408, 0 12px 30px -18px #14264430; transition: box-shadow .3s ease, border-color .3s ease, translate .3s cubic-bezier(.2,.7,.2,1); }
+}
+.btn-sheen { position: relative; overflow: hidden; isolation: isolate; }
+.btn-sheen::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 32%, #ffffff44 50%, transparent 68%);
+  transform: translateX(-130%); transition: transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.btn-sheen:hover::after { transform: translateX(130%) }
+.btn-sheen:disabled::after { display: none }
+
+dialog[open] { animation: pop .34s cubic-bezier(.2,.8,.2,1) both }
+dialog::backdrop { backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); animation: veil .3s ease both }
+
+/* Kartu muncul halus saat di-scroll (progressive enhancement: browser lama tetap menampilkan kartu apa adanya) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear backwards; animation-timeline: view(); animation-range: entry 2% entry 34%; }
+  }
+}
+
+::selection { background: #1855c830 }
+
+@keyframes kenburns { from { transform: scale(1) } to { transform: scale(1.08) } }
+.animate-kenburns { animation: kenburns 11s ease-in-out infinite alternate }
+
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
