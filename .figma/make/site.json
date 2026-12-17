@@ -1,5 +1,6 @@
 {
-  "description": "Pantau posisi bus secara realtime, cek jadwal, estimasi tarif, dan terminal terdekat. Platform terintegrasi untuk penumpang, operator bus, dan admin.",
+  "title": "Sistem Terminal Indonesia Terintegrasi",
+  "description": "Lacak bus, cari terminal, dan pantau kedatangan dalam satu tempat.",
   "robots": {
     "index": false
   },
